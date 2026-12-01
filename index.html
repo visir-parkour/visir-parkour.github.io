@@ -10,7 +10,7 @@
         rel="stylesheet">
 
   <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/index.css?v=20261201a">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261201c">
 </head>
 
 <body>
@@ -130,6 +130,30 @@
   </div>
 </section>
 
+<section class="section" id="BibTeX">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-2 has-text-centered">BibTeX</h2>
+        <div class="bibtex">
+          <button type="button" class="button is-small is-light bibtex-copy" id="bibtex-copy">Copy</button>
+          <pre><code id="bibtex-code">@article{wang2026visirparkour,
+  title         = {{ViSiR-Parkour}: Visual Sim-to-Real Locomotion for Scalable and
+                   Generalizable Legged Robot In-the-Wild Parkour},
+  author        = {Wang, Haitong and Pashangpour, Souren and Lisondra, Matthew and
+                   Rehman, Yaseen and Nejat, Goldie},
+  journal       = {arXiv preprint arXiv:2611.39105},
+  year          = {2026},
+  eprint        = {2611.39105},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO}
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer class="footer">
   <div class="container">
     <div class="content has-text-centered">
@@ -179,6 +203,22 @@
     }
     document.addEventListener('fullscreenchange', onChange);
     document.addEventListener('webkitfullscreenchange', onChange);
+  })();
+
+  (function () {
+    var btn = document.getElementById('bibtex-copy');
+    var code = document.getElementById('bibtex-code');
+    if (!btn || !code) return;
+    btn.addEventListener('click', function () {
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code.textContent).then(done, function () {});
+      } else {
+        var r = document.createRange(); r.selectNodeContents(code);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        try { document.execCommand('copy'); done(); } catch (e) {}
+      }
+    });
   })();
 </script>
 

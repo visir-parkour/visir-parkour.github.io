@@ -96,6 +96,33 @@ body {
   color: #7a7a7a;
 }
 
+.bibtex {
+  position: relative;
+}
+
+.bibtex pre {
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  background: #f5f5f5;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.bibtex-copy {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+}
+
+@media screen and (max-width: 768px) {
+  .bibtex pre {
+    padding: 2.75rem 1rem 1rem;
+    font-size: 0.8rem;
+  }
+}
+
 .paper-links {
   margin-top: 1.25rem;
   display: flex;
