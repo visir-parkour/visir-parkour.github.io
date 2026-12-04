@@ -131,6 +131,17 @@ body {
   }
 }
 
+.paper-logo {
+  display: inline-block;
+  margin-top: 1.25rem;
+}
+
+.paper-logo img {
+  display: block;
+  height: 72px;
+  width: auto;
+}
+
 .paper-links {
   margin-top: 1.25rem;
   display: flex;
