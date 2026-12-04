@@ -76,6 +76,14 @@ body {
   white-space: nowrap;
 }
 
+.paper-authors a {
+  color: #3273dc;
+}
+
+.paper-authors a:hover {
+  text-decoration: underline;
+}
+
 .paper-affiliation {
   margin-top: 1rem;
   font-size: 1.25rem;
